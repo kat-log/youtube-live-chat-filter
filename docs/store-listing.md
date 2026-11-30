@@ -3,7 +3,7 @@
 ストアの掲載文はこのファイルを正とする。機能を追加・変更したら、コードと一緒にここも更新すること。
 （ストア側への反映は手動。デベロッパーダッシュボードに貼り付ける）
 
-最終更新: 2026-10-02（v3.0.1 / チャット欄の表示切り替えでの二重取り込みを修正。告知文を追加。日本語のスクリーンショットを作り直し）
+最終更新: 2026-11-30（v3.1.1 / ギフト購入の取り込みと、発言者で絞り込んだときの表示を修正。告知文を追加）
 
 **英語版の掲載文**はこのファイルの「・英語」の付いた節にある。ストアは掲載文を言語ごとに持つので、
 ダッシュボードの「ストアの掲載情報」で言語に English を追加し、英語の節を貼る。
@@ -220,6 +220,35 @@ How to use:
 * An API key (set on the settings page) is only needed if you use the YouTube Data API v3 mode.
 
 A handy tool for streamers and anyone who watches live streams a lot!
+```
+
+---
+
+## 更新の告知文（v3.1.1）
+
+ダッシュボードの「このバージョンの新機能」や、公開後の案内に貼る。
+中身は2つの修正だけ（YouTube がギフト購入の告知のタグ名を変えたことへの追従と、#131）。
+掲載文・スクリーンショット・権限は変えていない。
+v3.1.0 が未公開なら、下の v3.1.0 の告知文の「できるようになったこと」も足す。
+
+```
+v3.1.1 では、2つの不具合を直しました。
+
+■ 直したこと
+・DOMモードで、メンバーシップギフトの購入（「〜のメンバーシップ ギフトを 10 個贈りました」）が取り込まれていなかったのを直しました。YouTube がチャット欄でこの告知の作りを変えたためです
+・YouTube のチャットから発言者で絞り込んだとき、役割・種別のフィルターで隠れていたその人のコメントも表示するようにしました。絞り込みを解除すると、フィルターの設定どおりに戻ります
+
+・要求する権限は変わっていません
+```
+
+```
+Version 3.1.1 fixes two issues.
+
+■ Fixed
+・In DOM mode, gifted membership purchases ("Sent 10 … gift memberships") were not picked up, because YouTube changed how this announcement is built in the chat
+・When you filter to one person from the YouTube chat, all of their comments are now shown, even those hidden by the role / type filters. Clearing the person filter brings the filters back
+
+・No new permissions are requested
 ```
 
 ---
@@ -516,7 +545,7 @@ chrome.alarms は Service Worker が終了していても拡張機能を起こ�
 | 取り込みは全件で、フィルターは表示側だけ | 取り込み口が見るのは `shared/comment.js` の `isDisplayableKind()` だけ（再設計の決定1）。「特別なコメントだけを取得」と書くと嘘になる —— あとからトグルをONにすれば過去分も出る |
 | 権限は最小限 | `manifest.json` の `permissions` は `storage` / `unlimitedStorage` / `scripting` / `alarms` の4つ、ホストは `https://*.youtube.com/*` と `https://www.googleapis.com/youtube/v3/*` だけ（2026-09 に `activeTab` と `tabs` を削除）。審査で必ず聞かれるので、増やしたらここも直す |
 | スパチャは役割と切り離して切り替えられる | 種別を持つメッセージは種別のフィルターだけを見て、役割のフィルターは参照しない（スパチャは一般視聴者からも飛んでくるため、役割で絞ると取りこぼす） |
-| 拾うのはスパチャ／ステッカー／加入・継続・ギフト購入 | DOMモードは `dom-chat.js` の監視対象タグ（`yt-live-chat-paid-message-renderer` / `paid-sticker` / `membership-item` / `sponsorships-gift-purchase-announcement`）、APIモードは `service-worker.js` の `KIND_BY_API_TYPE`（`superChatEvent` / `superStickerEvent` / `newSponsorEvent` / `memberMilestoneChatEvent` / `membershipGiftingEvent`）。**ギフトの受領告知は受け取った人数ぶん流れて量が多いため対象外**なので、「ギフト対応」と書くときは購入の告知だけを指すことに注意 |
+| 拾うのはスパチャ／ステッカー／加入・継続・ギフト購入 | DOMモードは `dom-chat.js` の監視対象タグ（`yt-live-chat-paid-message-renderer` / `paid-sticker` / `membership-item` / `ytd-sponsorships-live-chat-gift-purchase-announcement`。2026-11 に `yt-live-chat-sponsorships-gift-purchase-announcement` から改名された）、APIモードは `service-worker.js` の `KIND_BY_API_TYPE`（`superChatEvent` / `superStickerEvent` / `newSponsorEvent` / `memberMilestoneChatEvent` / `membershipGiftingEvent`）。**ギフトの受領告知は受け取った人数ぶん流れて量が多いため対象外**なので、「ギフト対応」と書くときは購入の告知だけを指すことに注意 |
 | 金額・件数を表示 | 金額チップは `shared/comment.js` の正準形の `amountText` / `dom-chat.js` の `extractDetail()`、件数バッジは `superchat-count` / `membership-count` |
 | ステッカーの画像を表示 | `dom-chat.js` が `#sticker img` から `stickerUrl` を拾い（新着も全件スキャンも `waitForStickerImage()` で `src` が入るまで待つ）、`popup.js` の `stickerHtml()` が `img` で描く。**DOMモードのみ**で、APIモードは画像URLを返さないため出ない。URLは `safeStickerUrl()` が `STICKER_IMAGE_HOSTS` のホストだけ通す。画像が出せなくてもステッカー名は本文として残る |
 | 絵文字を画像で表示 | `dom-chat.js` の `extractMessageContent()` が本文中の `img` の `alt`（`shared/comment.js` の `isEmojiLabel()` で名前らしいものだけ）と URL を拾い、`extractEmojiUrl()` が YouTube の画像ホスト（`*.ggpht.com` / `*.googleusercontent.com` / `www.youtube.com` の静的ファイル）だけを通す。**DOMモードのみ**で、APIモードは画像URLを返さないため名前の文字のまま。画像が出せないときも名前の文字が残る。コロンで囲まれていない名前（`2BROOtojya` など）も対象（v2.1.1） |

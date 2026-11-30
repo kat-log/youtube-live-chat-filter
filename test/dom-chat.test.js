@@ -423,6 +423,37 @@ describe('発言者の役割の判定', () => {
   });
 });
 
+// ギフト購入の告知。YouTube がタグ名を ytd- 始まりに変え、DOMモードで1件も拾えなく
+// なっていた（2026-11）。中の id は変わっていないので、タグ名さえ知っていれば読める
+describe('メンバーシップギフト購入の告知', () => {
+  const giftRow = tagName => {
+    const row = element('', {
+      '#author-name': element('@anhell4256'),
+      '#primary-text': element('兄者弟者 のメンバーシップ ギフトを 10 個贈りました')
+    });
+    row.tagName = tagName;
+    return row;
+  };
+
+  for (const tagName of [
+    'ytd-sponsorships-live-chat-gift-purchase-announcement-renderer',
+    'yt-live-chat-sponsorships-gift-purchase-announcement-renderer'
+  ]) {
+    test(`${tagName} を gift として取り込む`, () => {
+      const h = loadDomChat();
+      h.domChat.handleMutations(added(giftRow(tagName)));
+      h.flush();
+
+      const messages = h.messages();
+      assert.equal(messages.length, 1);
+      assert.equal(messages[0].kind, 'gift');
+      assert.equal(messages[0].role, 'member');
+      assert.equal(messages[0].displayName, '@anhell4256');
+      assert.equal(messages[0].eventText, '兄者弟者 のメンバーシップ ギフトを 10 個贈りました');
+    });
+  }
+});
+
 // アバターURLの取り方（#28）。ステッカー側と同じ罠を、こちらだけ踏んでいた
 describe('アバターURLの取り出し', () => {
   const rowWithAvatar = (selector, img) => element('', { [selector]: img });

@@ -81,7 +81,7 @@
 | --- | --- | --- |
 | 本物のライブ配信で DOMモードを**1時間以上**流す | 実配信 | 開発者 |
 | 「上位のチャット ↔ チャット」の切り替えで止まらない | 実配信 | 開発者 |
-| セレクタが当たっている（役割バッジ・スパチャの金額・ステッカーの画像） | 実配信（スパチャが飛ぶ配信） | 開発者 |
+| セレクタが当たっている（役割バッジ・スパチャの金額・ステッカーの画像・ギフト購入） | 実配信（スパチャが飛ぶ配信） | 開発者 |
 | APIモードで取得できる（`liveChatId`・`pageToken` の続き） | **APIキー** | 開発者 |
 | APIモードで quota エラーを踏んだあと、放置して再開する | **APIキー**・quota を使い切る配信 | 開発者 |
 | Service Worker を手動で「終了」させても取得が続く | `chrome://extensions` | 開発者 |
@@ -90,6 +90,30 @@
 | Tab キーだけでフィルターとダークモードを操作できる | — | 開発者 |
 | 英語の YouTube（表示言語 English）でも DOMモードで役割・スパチャ・メンバー加入・時刻（AM/PM）が読める | 実配信 | 開発者 |
 | 公開後、ストアの掲載名・短い説明・詳細な説明が閲覧者の言語（日本語／英語）で出る | 公開後のストア | 開発者 |
+
+---
+
+## v3.1.1（2026-11-30）の実施記録
+
+中身は2つの修正。権限は変えていない。
+
+- YouTube がギフト購入の告知を `ytd-sponsorships-live-chat-gift-purchase-announcement-renderer` に改名し、
+  DOMモードでギフト購入が1件も取り込まれていなかった。`dom-chat.js` の `KIND_BY_TAG` に新しい名前を足した（旧名も残す）。
+  中の `#author-name` / `#primary-text` / `#author-photo` は変わっていない。YouTube の live_chat の JS
+  （`ytmainappweb.live_chat_base`）の、レンダラ名とタグの対応表とテンプレートで確かめた。
+  タグ名ごと変わると未知の行として黙って捨てられ、ヘルス表示にも出ない（ほかの行は読めているため）
+- #131: YouTube のチャットから発言者で絞り込んでいるあいだは、役割・種別のトグルを見ない
+
+### 手順
+
+- 1: 済。`npm run lint` / `npm test`: **447件 パス**
+- 2〜5: 済（`manifest.json`・`README.md`・`README.en.md` を 3.1.1 に、CHANGELOG に 3.1.1、
+  `store-listing.md` に v3.1.1 の告知文。掲載文・権限の説明は変更なし）
+- 6: 済。`youtube-live-chat-filter-v3.1.1.zip`（SHA-256 `fd305d19a5a51834249b62af40f12701abc916080fafa2cbf2893a4c5cc995d0`）。
+  `git archive --format=zip HEAD:src`（manifest が zip の直下）。`git ls-files src` と1対1で一致、version 3.1.1、
+  `test/` `docs/` `node_modules` `.devcontainer` なし
+- 7: 未。C の「セレクタが当たっている」に、**ギフト購入が「加入・ギフト」に入ること**を足して実配信で見る
+- 8: 未（人がやる）
 
 ---
 

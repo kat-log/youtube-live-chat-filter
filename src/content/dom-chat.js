@@ -60,6 +60,11 @@ const KIND_BY_TAG = {
   'yt-live-chat-paid-message-renderer': 'superchat',
   'yt-live-chat-paid-sticker-renderer': 'supersticker',
   'yt-live-chat-membership-item-renderer': 'membership',
+  // ギフト購入の告知。2026-11 時点の YouTube は `ytd-` 始まりの新しい名前で描く
+  // （中の見出しも ytd-sponsorships-live-chat-header-renderer に変わったが、
+  // #author-name / #primary-text / #author-photo の id はそのまま）。
+  // 旧名は YouTube の JS から消えているが、段階的な切り替えで戻ることもあるので残す
+  'ytd-sponsorships-live-chat-gift-purchase-announcement-renderer': 'gift',
   'yt-live-chat-sponsorships-gift-purchase-announcement-renderer': 'gift'
 };
 
