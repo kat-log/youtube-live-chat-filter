@@ -17,6 +17,26 @@ Earlier versions are in Japanese only.*
 
 ---
 
+## 3.1.1 — 2026-11-30
+
+### 直ったこと
+
+- **DOMモードで、メンバーシップギフトの購入（「〜のメンバーシップ ギフトを 10 個贈りました」）が
+  取り込まれていなかったのを直しました。** YouTube がチャット欄でこの告知の作りを変えたため、
+  「加入・ギフト」に1件も入らなくなっていました
+- **YouTube のチャットから発言者で絞り込んだとき、役割・種別のフィルターで隠れていた
+  その人のコメントも表示するようにしました。** これまでは、たとえば「モデレーター」だけを ON にした状態で
+  メンバーを Alt+クリックすると、その人のコメントがすべて隠れて一覧が空になっていました。
+  絞り込みを解除すると、フィルターの設定どおりの表示に戻ります
+
+### English
+
+- **In DOM mode, gifted membership purchases ("Sent 10 … gift memberships") are picked up again.**
+  YouTube changed how this announcement is built in the chat, so nothing was showing up under "Joins & gifts"
+- **When you filter to one person from the YouTube chat, all of their comments are now shown, even those
+  hidden by the role / type filters.** Previously, with only "Moderator" turned on, Alt+clicking a member
+  hid every one of their comments and left the list empty. Clearing the person filter brings the filters back
+
 ## 3.1.0 — 2026-10-03
 
 ### できるようになったこと

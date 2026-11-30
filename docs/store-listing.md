@@ -3,7 +3,7 @@
 ストアの掲載文はこのファイルを正とする。機能を追加・変更したら、コードと一緒にここも更新すること。
 （ストア側への反映は手動。デベロッパーダッシュボードに貼り付ける）
 
-最終更新: 2026-10-02（v3.0.1 / チャット欄の表示切り替えでの二重取り込みを修正。告知文を追加。日本語のスクリーンショットを作り直し）
+最終更新: 2026-11-30（v3.1.1 / ギフト購入の取り込みと、発言者で絞り込んだときの表示を修正。告知文を追加）
 
 **英語版の掲載文**はこのファイルの「・英語」の付いた節にある。ストアは掲載文を言語ごとに持つので、
 ダッシュボードの「ストアの掲載情報」で言語に English を追加し、英語の節を貼る。
@@ -220,6 +220,35 @@ How to use:
 * An API key (set on the settings page) is only needed if you use the YouTube Data API v3 mode.
 
 A handy tool for streamers and anyone who watches live streams a lot!
+```
+
+---
+
+## 更新の告知文（v3.1.1）
+
+ダッシュボードの「このバージョンの新機能」や、公開後の案内に貼る。
+中身は2つの修正だけ（YouTube がギフト購入の告知のタグ名を変えたことへの追従と、#131）。
+掲載文・スクリーンショット・権限は変えていない。
+v3.1.0 が未公開なら、下の v3.1.0 の告知文の「できるようになったこと」も足す。
+
+```
+v3.1.1 では、2つの不具合を直しました。
+
+■ 直したこと
+・DOMモードで、メンバーシップギフトの購入（「〜のメンバーシップ ギフトを 10 個贈りました」）が取り込まれていなかったのを直しました。YouTube がチャット欄でこの告知の作りを変えたためです
+・YouTube のチャットから発言者で絞り込んだとき、役割・種別のフィルターで隠れていたその人のコメントも表示するようにしました。絞り込みを解除すると、フィルターの設定どおりに戻ります
+
+・要求する権限は変わっていません
+```
+
+```
+Version 3.1.1 fixes two issues.
+
+■ Fixed
+・In DOM mode, gifted membership purchases ("Sent 10 … gift memberships") were not picked up, because YouTube changed how this announcement is built in the chat
+・When you filter to one person from the YouTube chat, all of their comments are now shown, even those hidden by the role / type filters. Clearing the person filter brings the filters back
+
+・No new permissions are requested
 ```
 
 ---
