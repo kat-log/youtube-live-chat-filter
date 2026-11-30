@@ -109,11 +109,15 @@
 - 1: 済。`npm run lint` / `npm test`: **447件 パス**
 - 2〜5: 済（`manifest.json`・`README.md`・`README.en.md` を 3.1.1 に、CHANGELOG に 3.1.1、
   `store-listing.md` に v3.1.1 の告知文。掲載文・権限の説明は変更なし）
-- 6: 済。`youtube-live-chat-filter-v3.1.1.zip`（SHA-256 `fd305d19a5a51834249b62af40f12701abc916080fafa2cbf2893a4c5cc995d0`）。
-  `git archive --format=zip HEAD:src`（manifest が zip の直下）。`git ls-files src` と1対1で一致、version 3.1.1、
+- 6: 済。`youtube-live-chat-filter-v3.1.1.zip`（SHA-256 `f8e0b55d72553de199b49902eed968977c789db85290de07eac07af42e43bcb2`。
+  GitHub Release v3.1.1 に添付したもの。ストアにも同じものを出した）。
+  `git archive --format=zip ce11c38:src`（manifest が zip の直下）。
+  **zip のハッシュは作るたびに変わる**（木を渡すと中のファイルの時刻が作った瞬間になる）。
+  最初に作った zip（`fd305d19…`）とは値が違うが、公開した zip を展開して `git archive ce11c38:src` と
+  `diff -r` で中身が一致することを確かめた。記録するのは**実際に出した zip** の値にする。`git ls-files src` と1対1で一致、version 3.1.1、
   `test/` `docs/` `node_modules` `.devcontainer` なし
 - 7: 未。C の「セレクタが当たっている」に、**ギフト購入が「加入・ギフト」に入ること**を足して実配信で見る
-- 8: 未（人がやる）
+- 8: 済（2026-11-30。ダッシュボードは人が操作。GitHub Release v3.1.1 も公開）
 
 ---
 
