@@ -3,7 +3,7 @@
 ストアの掲載文はこのファイルを正とする。機能を追加・変更したら、コードと一緒にここも更新すること。
 （ストア側への反映は手動。デベロッパーダッシュボードに貼り付ける）
 
-最終更新: 2026-11-30（v3.1.1 / ギフト購入の取り込みと、発言者で絞り込んだときの表示を修正。告知文を追加）
+最終更新: 2026-12-24（v3.2.0 / 件数のボタンを複数選べるようになり、0件のときの解除ボタンが加わった。機能一覧の1行と告知文を更新）
 
 **英語版の掲載文**はこのファイルの「・英語」の付いた節にある。ストアは掲載文を言語ごとに持つので、
 ダッシュボードの「ストアの掲載情報」で言語に English を追加し、英語の節を貼る。
@@ -121,7 +121,7 @@ YouTubeのライブ配信では大量のコメントが流れるため、重要�
 
 主な機能：
 	•	取得を始めた時点でチャット欄に残っている過去のコメントもまとめて取り込み。「面白いコメントが流れていってしまった」あとからでも拾えます
-	•	リアルタイムでフィルタリング（配信者／モデレーター／メンバー／一般／スパチャ／加入・ギフトをワンクリックで切り替え）
+	•	リアルタイムでフィルタリング（配信者／モデレーター／メンバー／一般／スパチャ／加入・ギフトをワンクリックで切り替え。複数を組み合わせられます）
 	•	「特別」「すべて」「なし」のプリセットで表示をまとめて切り替え
 	•	スーパーチャットは金額を、メンバー加入は告知の文言をそのまま表示
 	•	スーパーステッカーは画像もそのまま表示。どのステッカーが飛んできたかが見た目でわかります
@@ -192,7 +192,7 @@ The only outside connection is the YouTube Data API v3, and only when you use AP
 
 Features:
 	•	Picks up the past comments still in the chat when you start, so you can catch up on a comment that already scrolled away
-	•	Real-time filtering (Streamer / Moderator / Member / Regular / Super Chat / Joins & gifts, one click each)
+	•	Real-time filtering (Streamer / Moderator / Member / Regular / Super Chat / Joins & gifts, one click each, in any combination)
 	•	"Special", "All" and "None" presets to switch everything at once
 	•	Super Chats show their amount, and membership events show their announcement as is
 	•	Super Stickers are shown as images, so you can see which sticker was sent
@@ -220,6 +220,38 @@ How to use:
 * An API key (set on the settings page) is only needed if you use the YouTube Data API v3 mode.
 
 A handy tool for streamers and anyone who watches live streams a lot!
+```
+
+---
+
+## 更新の告知文（v3.2.0）
+
+ダッシュボードの「このバージョンの新機能」や、公開後の案内に貼る。
+詳細な説明は、機能一覧の「リアルタイムでフィルタリング」の行だけ日英とも変えた（複数を組み合わせられること）。
+スクリーンショット・権限は変えていない。
+
+```
+v3.2.0 では、フィルターを使いやすくしました。
+
+■ 変わったこと
+・件数のボタン（「配信者: 3」など）で、複数を選んで絞り込めるようになりました。すべて表示しているときに押すとその1つだけになり、続けてほかのボタンを押すと追加されます。もう一度押すと外れ、最後の1つを外すとすべての表示に戻ります
+
+■ 加わったこと
+・フィルターのせいで表示が0件のとき、その場に「すべてのフィルターを解除」ボタンを出すようにしました。検索キーワードはそのまま残ります
+
+・要求する権限は変わっていません
+```
+
+```
+Version 3.2.0 makes the filters easier to use.
+
+■ Changed
+・The count buttons ("Streamer: 3" and so on) can now be combined. When everything is shown, clicking a button shows only that one; clicking others adds them. Click again to remove one, and removing the last one brings everything back
+
+■ New
+・When filters hide every comment, a "Clear all filters" button now appears right there. Your search keyword is kept
+
+・No new permissions are requested
 ```
 
 ---
