@@ -121,7 +121,17 @@ describe('英語で開いた popup', () => {
     assert.equal(c.elements.superchatCount.textContent, 'Super Chat: 4');
     assert.equal(c.elements.membershipCount.textContent, 'Joins & gifts: 5');
     assert.equal(c.elements.normalCount.title, 'Click to load and show (not loaded yet: 3)');
-    assert.equal(c.elements.ownerCount.title, 'Click to hide (currently shown)');
+    // 初期状態は全部ON。ツールチップは「押すとどうなるか」に合わせて変わる
+    assert.equal(c.elements.ownerCount.title, 'Click to show only this (click others to add them)');
+    const titlesWith = filters => {
+      for (const key of Object.keys(c.commentFilters)) c.commentFilters[key] = filters.includes(key);
+      c.updateCountBadges({}, 0);
+      return [c.elements.ownerCount.title, c.elements.moderatorCount.title];
+    };
+    assert.deepEqual(titlesWith(['owner']),
+      ['Click to show everything (only this is shown now)', 'Click to show (currently hidden)']);
+    assert.deepEqual(titlesWith(['owner', 'moderator']),
+      ['Click to hide (currently shown)', 'Click to hide (currently shown)']);
   });
 
   test('スーパーステッカーは描画するときだけ訳し、保存値と ID は変えない', () => {

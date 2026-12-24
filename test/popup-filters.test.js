@@ -203,6 +203,47 @@ describe('ユーザー絞り込みとトグル', () => {
   });
 });
 
+describe('件数バッジのクリックで複数選べる', () => {
+  /** バッジを順に押し、そのつど ON になっている枠を返す。保存された値も確かめる */
+  async function clickThrough(filters, keys) {
+    let saved = null;
+    const popup = loadPopup({
+      onRequest: payload => {
+        if (payload.action === 'setCommentFilters') saved = { ...payload.filters };
+        return { success: true };
+      }
+    });
+    const c = new popup.__popup.PopupController();
+    c.commentFilters = { ...filters };
+    const steps = [];
+    for (const key of keys) {
+      await c.toggleBadgeFilter(key);
+      assert.deepEqual(saved, { ...c.commentFilters }, '保存した値と食い違っている');
+      steps.push(Object.keys(saved).filter(k => saved[k]).join('+'));
+    }
+    return steps;
+  }
+
+  test('全部ONからは押した1つだけになり、続けて押すと足される。もう一度押すと外れる', async () => {
+    assert.deepEqual(
+      await clickThrough(ALL_ON, ['owner', 'moderator', 'superchat', 'owner']),
+      ['owner', 'owner+moderator', 'owner+moderator+superchat', 'moderator+superchat']);
+  });
+
+  test('最後の1つを外すと、0件にならず全部ONに戻る', async () => {
+    assert.deepEqual(
+      await clickThrough({ ...ALL_ON, sponsor: false, normal: false, superchat: false, membership: false },
+        ['owner', 'moderator']),
+      ['moderator', Object.keys(ALL_ON).join('+')]);
+  });
+
+  test('一部だけONのときは、ほかの選択を消さずに足す', async () => {
+    assert.deepEqual(
+      await clickThrough({ ...ALL_ON, sponsor: false, normal: false }, ['sponsor']),
+      ['owner+moderator+sponsor+superchat+membership']);
+  });
+});
+
 describe('0件表示の「すべてのフィルターを解除」ボタン', () => {
   const NONE = Object.fromEntries(Object.keys(ALL_ON).map(key => [key, false]));
 

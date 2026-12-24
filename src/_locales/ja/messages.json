@@ -375,6 +375,14 @@
     "message": "クリックで表示する（現在: 非表示）",
     "description": "popup: 件数バッジのツールチップ（非表示）"
   },
+  "countTitleOnly": {
+    "message": "クリックでこれだけを表示する（続けてほかも押すと追加）",
+    "description": "popup: 件数バッジのツールチップ（全部表示中。押すとこれだけになる）"
+  },
+  "countTitleAll": {
+    "message": "クリックですべて表示に戻す（現在: これだけを表示中）",
+    "description": "popup: 件数バッジのツールチップ（これだけ表示中。押すと全部に戻る）"
+  },
   "userFilterSuffix": {
     "message": "のコメントを表示中",
     "description": "popup: 発言者で絞り込んでいるときのバー。発言者名のあとに続く"

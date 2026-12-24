@@ -2234,7 +2234,12 @@ class PopupController {
             if (unknownBulk && BULK_FILTER_KEYS.includes(key)) {
                 element.title = t('countTitleLoad', this.unloadedBulk);
             } else {
-                element.title = enabled ? t('countTitleHide') : t('countTitleShow');
+                element.title = {
+                    only: t('countTitleOnly'),
+                    add: t('countTitleShow'),
+                    remove: t('countTitleHide'),
+                    all: t('countTitleAll')
+                }[this.badgeActionOf(key)];
             }
             element.setAttribute('aria-pressed', String(enabled));
         }
@@ -2510,20 +2515,28 @@ class PopupController {
         }
     }
 
+    // バッジを押したら次にどうなるか。押したときの処理とツールチップの両方がこれを見る。
+    //   only … 全部ONのときは、押した1つだけにする（ここから足していけば複数選べる）
+    //   add  … 切れているものを、いまの選択に足す
+    //   all  … 最後の1つを外すと何も出なくなるので、全部ONに戻す
+    //   remove … それ以外は、いまの選択から外す
+    badgeActionOf(filterType) {
+        if (!this.commentFilters[filterType]) return 'add';
+        const enabledCount = FILTER_KEYS.filter(key => this.commentFilters[key]).length;
+        if (enabledCount === FILTER_KEYS.length) return 'only';
+        return enabledCount === 1 ? 'all' : 'remove';
+    }
+
     async toggleBadgeFilter(filterType) {
-        debugLog('[YouTube Special Comments] Badge clicked:', filterType);
-        
-        // 該当のカテゴリのみが現在有効であるか判定 (他はすべて無効)
-        const isOnlyActive = this.commentFilters[filterType] && 
-            Object.keys(this.commentFilters).every(key => key === filterType || !this.commentFilters[key]);
-        
-        if (isOnlyActive) {
-            // 既にそのカテゴリのみのフィルターが有効な状態でクリックされた場合は、フィルター解除（すべて有効）にする
+        const action = this.badgeActionOf(filterType);
+        debugLog('[YouTube Special Comments] Badge clicked:', filterType, action);
+
+        if (action === 'only') {
+            this.commentFilters = { ...FILTER_PRESETS.none, [filterType]: true };
+        } else if (action === 'all') {
             this.commentFilters = { ...FILTER_PRESETS.all };
         } else {
-            // それ以外の場合は、クリックされたカテゴリのみを有効にし、他を無効にする
-            this.commentFilters = { ...FILTER_PRESETS.none };
-            this.commentFilters[filterType] = true;
+            this.commentFilters = { ...this.commentFilters, [filterType]: action === 'add' };
         }
 
         try {
