@@ -17,7 +17,7 @@ Earlier versions are in Japanese only.*
 
 ---
 
-## 未リリース
+## 3.2.0 — 2026-12-24
 
 ### 加わったこと
 
