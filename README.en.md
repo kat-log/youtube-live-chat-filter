@@ -55,7 +55,7 @@ the regular comments that came in before show up as well.
 - Keyword search across **everything** collected (with match count; invisible characters are ignored)
 - Click a user name to show only that person's comments
   (in the YouTube chat itself, **Alt+click** a name or avatar to do the same)
-- Count badges (total plus a breakdown by role and kind; the badges are toggles themselves)
+- Count badges (total plus a breakdown by role and kind; the badges are toggles themselves, and you can combine several)
 - Super Sticker images (DOM mode only) and amount chips
 - Avatars of the senders
 - Dark mode (the popup and the settings page both follow it)

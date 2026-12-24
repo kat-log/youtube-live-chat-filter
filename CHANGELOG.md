@@ -24,10 +24,19 @@ Earlier versions are in Japanese only.*
 - **フィルターのせいで表示が0件のとき、その場に「すべてのフィルターを解除」ボタンを出すようにしました。**
   押すと役割・種別のフィルターがすべてONになり、発言者での絞り込みも外れます。検索キーワードはそのまま残ります
 
+### 変わったこと
+
+- **件数のボタン（「配信者: 3」など）で、複数を選んで絞り込めるようになりました。**
+  これまでは押すたびにその1つだけの表示に切り替わっていました。すべて表示しているときに押すとその1つだけになり、
+  続けてほかのボタンを押すと追加されます。もう一度押すと外れ、最後の1つを外すとすべての表示に戻ります
+
 ### English
 
 - **When filters hide every comment, a "Clear all filters" button now appears right there.**
   It turns every role / type filter on and clears the person filter. Your search keyword is kept
+- **The count buttons ("Streamer: 3" and so on) can now be combined.** Previously each click switched to
+  that one alone. When everything is shown, clicking a button shows only that one; clicking others adds them.
+  Click again to remove one, and removing the last one brings everything back
 
 ## 3.1.1 — 2026-11-30
 
