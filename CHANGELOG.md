@@ -17,6 +17,18 @@ Earlier versions are in Japanese only.*
 
 ---
 
+## 未リリース
+
+### 加わったこと
+
+- **フィルターのせいで表示が0件のとき、その場に「すべてのフィルターを解除」ボタンを出すようにしました。**
+  押すと役割・種別のフィルターがすべてONになり、発言者での絞り込みも外れます。検索キーワードはそのまま残ります
+
+### English
+
+- **When filters hide every comment, a "Clear all filters" button now appears right there.**
+  It turns every role / type filter on and clears the person filter. Your search keyword is kept
+
 ## 3.1.1 — 2026-11-30
 
 ### 直ったこと

@@ -202,3 +202,70 @@ describe('ユーザー絞り込みとトグル', () => {
     assert.deepEqual(visibleNames(c), ['モデさん']);
   });
 });
+
+describe('0件表示の「すべてのフィルターを解除」ボタン', () => {
+  const NONE = Object.fromEntries(Object.keys(ALL_ON).map(key => [key, false]));
+
+  /** 保存の要求に応答する popup。押したあとの描画まで見るため */
+  function answering(filters) {
+    const saved = [];
+    const popup = loadPopup({
+      onRequest: payload => {
+        if (payload.action === 'setCommentFilters') saved.push({ ...payload.filters });
+        return { success: true };
+      }
+    });
+    const c = new popup.__popup.PopupController();
+    c.commentFilters = { ...filters };
+    return { c, saved };
+  }
+  const shown = c => c.elements.noComments.style.display !== 'none'
+    && c.elements.resetFiltersBtn.style.display !== 'none';
+
+  test('フィルターで全部隠れていれば出て、押すと全部見えて保存もされる', async () => {
+    const { c, saved } = answering(NONE);
+    c.setComments([comment({ displayName: '一般' }), comment({ role: 'owner', displayName: '配信者' })]);
+    c.renderComments();
+    assert.equal(shown(c), true);
+
+    await c.resetFilters();
+
+    assert.deepEqual(visibleNames(c), ['一般', '配信者']);
+    assert.equal(shown(c), false);
+    assert.deepEqual(saved, [ALL_ON]);
+  });
+
+  test('ユーザー絞り込みで0件のときも出て、押すと絞り込みが外れる', async () => {
+    const { c } = answering(ALL_ON);
+    c.setComments([comment({ displayName: '一般' })]);
+    c.selectedUser = '居ない人';
+    c.renderComments();
+    assert.equal(shown(c), true);
+
+    await c.resetFilters();
+
+    assert.equal(c.selectedUser, null);
+    assert.deepEqual(visibleNames(c), ['一般']);
+  });
+
+  test('検索中は、当たったコメントをフィルターが隠しているときだけ出る。キーワードは残る', async () => {
+    const { c } = answering(NONE);
+    c.setComments([comment({ message: 'りんご', displayName: 'A' }), comment({ message: 'みかん', displayName: 'B' })]);
+    c.searchKeyword = c.searchQuery = 'ぶどう';
+    c.renderComments();
+    assert.equal(shown(c), false, '解除しても何も出てこない');
+
+    c.searchKeyword = c.searchQuery = 'りんご';
+    c.renderComments();
+    assert.equal(shown(c), true);
+
+    await c.resetFilters();
+    assert.deepEqual(visibleNames(c), ['A']);
+  });
+
+  test('まだ1件も取得していないときは出ない', () => {
+    const { c } = answering(NONE);
+    c.renderComments();
+    assert.equal(shown(c), false);
+  });
+});

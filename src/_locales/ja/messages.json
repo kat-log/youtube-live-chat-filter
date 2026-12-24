@@ -435,6 +435,10 @@
       }
     }
   },
+  "buttonResetFilters": {
+    "message": "すべてのフィルターを解除",
+    "description": "popup: フィルターのせいで0件のときに出すボタン（役割・種別・ユーザーの絞り込みを外す）"
+  },
   "emptyAllFiltered": {
     "message": "表示できるコメントがありません（取得済み$TOTAL$件はフィルターで非表示です）",
     "description": "popup: コメントはあるが全部フィルターで隠れている",

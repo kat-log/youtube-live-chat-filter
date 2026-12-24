@@ -393,7 +393,7 @@ describe('0件のときの後始末（#11）', () => {
     c.searchQuery = 'みつからない';
     c.renderComments();
 
-    assert.match(c.elements.noComments.textContent, /取得済み1件すべてを検索/);
+    assert.match(c.elements.noCommentsMessage.textContent, /取得済み1件すべてを検索/);
   });
 });
 

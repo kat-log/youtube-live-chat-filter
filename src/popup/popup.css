@@ -1048,10 +1048,12 @@ body {
     text-align: center;
     font-size: 13px;
     color: var(--text-muted);
-    font-style: italic;
     /* 検索キーワードをそのまま載せるので、長い語でも横に溢れさせない */
     overflow-wrap: anywhere;
 }
+
+.no-comments-message { font-style: italic; }
+.no-comments .btn { margin-top: 16px; }
 
 /* Comments list — the star of the show */
 .comments-list {
