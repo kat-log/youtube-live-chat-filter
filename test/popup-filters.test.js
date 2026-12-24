@@ -206,9 +206,11 @@ describe('ユーザー絞り込みとトグル', () => {
 describe('件数バッジのクリックで複数選べる', () => {
   /** バッジを順に押し、そのつど ON になっている枠を返す。保存された値も確かめる */
   async function clickThrough(filters, keys) {
-    let saved = null;
+    let saved = { ...filters };
     const popup = loadPopup({
       onRequest: payload => {
+        // 初期化の読み込みが裏で走っているので、本物の SW と同じく保存済みの値を返す
+        if (payload.action === 'getCommentFilters') return { success: true, filters: { ...saved } };
         if (payload.action === 'setCommentFilters') saved = { ...payload.filters };
         return { success: true };
       }
