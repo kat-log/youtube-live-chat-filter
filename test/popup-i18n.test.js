@@ -176,7 +176,7 @@ describe('英語で開いた popup', () => {
     c.searchKeyword = 'nothing$1';
     c.searchQuery = 'nothing$1';
     c.renderComments();
-    assert.equal(c.elements.noComments.textContent,
+    assert.equal(c.elements.noCommentsMessage.textContent,
       'No comments match “nothing$1” (searched all 1 collected)');
   });
 

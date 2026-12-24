@@ -224,7 +224,11 @@
                 <button id="clear-user-filter" class="btn-clear-filter">×</button>
             </div>
 
-            <div id="no-comments" class="no-comments" data-i18n="noCommentsYet">No comments yet</div>
+            <div id="no-comments" class="no-comments">
+                <p id="no-comments-message" class="no-comments-message" data-i18n="noCommentsYet">No comments yet</p>
+                <!-- フィルターのせいで0件のときだけ出す（popup.js の updateEmptyStateMessage） -->
+                <button id="reset-filters" class="btn btn-secondary" style="display: none;" data-i18n="buttonResetFilters">Clear all filters</button>
+            </div>
             <div id="comments-list" class="comments-list"></div>
 
             <!-- ローディング（コメントエリア内オーバーレイ） -->

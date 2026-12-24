@@ -936,6 +936,8 @@ class PopupController {
             
             commentsList: document.getElementById('comments-list'),
             noComments: document.getElementById('no-comments'),
+            noCommentsMessage: document.getElementById('no-comments-message'),
+            resetFiltersBtn: document.getElementById('reset-filters'),
             
             // コメント数表示
             totalCount: document.getElementById('total-count'),
@@ -1015,6 +1017,7 @@ class PopupController {
         this.elements.presetSpecial.addEventListener('click', () => this.applyPreset('special'));
         this.elements.presetAll.addEventListener('click', () => this.applyPreset('all'));
         this.elements.presetNone.addEventListener('click', () => this.applyPreset('none'));
+        this.elements.resetFiltersBtn.addEventListener('click', () => this.resetFilters());
         
         this.elements.apiKeyInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
@@ -2856,9 +2859,14 @@ class PopupController {
         // 「取得済み」はメモリに載っているぶんだけではない。
         // まだ読んでいない bulk も取り込み済みなので足して数える（決定1・決定4）
         const total = this.comments.length + this.unloadedBulk;
+        // 解除ボタンは、押せば実際に何か出てくるときだけ見せる
+        const setResetVisible = visible => {
+            this.elements.resetFiltersBtn.style.display = visible ? 'inline-block' : 'none';
+        };
+        setResetVisible(false);
 
         if (total === 0) {
-            this.elements.noComments.textContent = t('noCommentsYet');
+            this.elements.noCommentsMessage.textContent = t('noCommentsYet');
             return;
         }
 
@@ -2872,15 +2880,35 @@ class PopupController {
                 ? t('emptyScopePartial', [this.comments.length, this.unloadedBulk])
                 : t('emptyScopeAll', total);
             const keyword = this.searchKeyword.trim();
-            this.elements.noComments.textContent = keywordHits > 0
+            this.elements.noCommentsMessage.textContent = keywordHits > 0
                 ? t('emptyKeywordFiltered', [keyword, keywordHits])
                 : t('emptyKeywordNoMatch', [keyword, scope]);
+            setResetVisible(keywordHits > 0 && this.hasActiveFilters());
             return;
         }
 
-        this.elements.noComments.textContent = t('emptyAllFiltered', total);
+        this.elements.noCommentsMessage.textContent = t('emptyAllFiltered', total);
+        setResetVisible(this.hasActiveFilters());
     }
-    
+
+    /** 役割・種別のトグルかユーザー絞り込みで、何かを隠しうる状態か（検索は含めない） */
+    hasActiveFilters() {
+        return this.selectedUser !== null
+            || FILTER_KEYS.some(key => this.commentFilters[key] !== true);
+    }
+
+    /**
+     * 0件表示の「すべてのフィルターを解除」。役割・種別のトグルを全部ONにし、
+     * ユーザー絞り込みも外す。検索キーワードは残す —— このボタンが検索中に出るのは
+     * 「キーワードには当たっているのにフィルターが隠している」ときだけで、
+     * 見たいのはその当たったコメントだから
+     */
+    async resetFilters() {
+        this.selectedUser = null;
+        this.updateUserFilterStatus();
+        await this.applyPreset('all');
+    }
+
     updateUserFilterStatus() {
         if (this.selectedUser) {
             // まずユーザー名をセットしてからステータスバーを表示（ちらつき防止）
